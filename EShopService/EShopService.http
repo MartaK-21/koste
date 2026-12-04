@@ -1,0 +1,52 @@
+@EShopService_HostAddress = http://localhost:5022
+
+GET {{EShopService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+GET {{EShopService_HostAddress}}/api/product
+Accept: application/json
+
+###
+POST {{EShopService_HostAddress}}/api/product
+Content-Type: application/json
+
+{
+    "name": "Laptop Lenovo",
+    "description": "Laptop testowy",
+    "ean": "5901234567890",
+    "price": 3500.00,
+    "stock": 10,
+    "sku": "LENOVO-001",
+    "category": {
+        "id": 1,
+       "name": "Laptopy",
+    "description": "Komputery przenoœne"
+    }
+}
+
+###
+PUT {{EShopService_HostAddress}}/api/product/1
+Content-Type: application/json
+
+{
+  "name": "Laptop Lenovo Updated",
+  "description": "Laptop po aktualizacji",
+  "ean": "5901234567890",
+  "price": 3700.00,
+  "stock": 15,
+  "sku": "LENOVO-001",
+  "category": {
+    "id": 1,
+    "name": "Laptopy",
+    "description": "Komputery przenoœne"
+  }
+}
+
+###
+DELETE {{EShopService_HostAddress}}/api/product/1
+Accept: application/json
+
+    ###
+GET {{EShopService_HostAddress}}/api/product/1
+Accept: application/json
